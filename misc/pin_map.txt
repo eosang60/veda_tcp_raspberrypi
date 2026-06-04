@@ -1,0 +1,25 @@
+BCM pin map
+
+LED:
+- BCM12, PWM0_0 label in uploaded circuit image
+- Pull-up LED circuit
+- LED_ACTIVE_LOW=1
+- Logical ON is GPIO LOW, logical OFF is GPIO HIGH
+- Brightness is controlled by wiringPi softPwm
+
+Buzzer:
+- BCM18
+
+Light sensor:
+- BCM24
+- LIGHT_DETECTED_VALUE=1 means light detected
+
+Common-anode 7-segment with 74LS47:
+- A(LSB): BCM5
+- B: BCM6
+- C: BCM13
+- D(MSB): BCM19
+- Raspberry Pi controls BCD input pins only
+- 74LS47 output drives common-anode segment lines as active-low outputs
+
+If the real jumper wiring differs from this map, update code/server/include/pins.h.

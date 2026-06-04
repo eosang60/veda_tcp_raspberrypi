@@ -1,0 +1,15 @@
+[Unit]
+Description=Raspberry Pi Remote Device Server
+After=network.target
+
+[Service]
+Type=forking
+PIDFile=/var/run/remote-device-server.pid
+WorkingDirectory=/home/ubuntu/my_server
+ExecStart=/home/ubuntu/my_server/exec/server --daemon --port 9090 --plugin-dir /home/ubuntu/my_server/exec/lib
+ExecStop=/bin/kill -TERM $MAINPID
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

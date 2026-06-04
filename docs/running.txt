@@ -1,0 +1,83 @@
+1. client - Ubuntu side
+
+$ ./exec/client 192.168.0.22 9090
+OK Raspberry Pi device server connected
+
+[ Device Control Menu ]
+1. LED ON
+2. LED OFF
+3. Set Brightness
+4. BUZZER ON (play melody)
+5. BUZZER OFF (stop)
+6. SENSOR ON (감시 시작)
+7. SENSOR OFF (감시 종료)
+8. SEGMENT DISPLAY (숫자 표시 후 카운트다운)
+9. SEGMENT STOP (카운트다운 중단)
+10. LIGHT READ
+0. Exit
+Select: 1
+OK LED ON duty=100 active-low=1
+
+[ Device Control Menu ]
+Select: 3
+Brightness (MAX/MID/MIN): MID
+OK LED brightness duty=50
+
+[ Device Control Menu ]
+Select: 4
+OK BUZZER melody ON
+
+[ Device Control Menu ]
+Select: 6
+OK SENSOR monitor ON
+
+[ Device Control Menu ]
+Select: 10
+OK LIGHT value=1 detected=yes
+
+[ Device Control Menu ]
+Select: 8
+Digit (0-9): 5
+OK SEG countdown start=5
+
+[ Device Control Menu ]
+Select: 9
+OK SEG countdown stop requested active=1
+
+[ Device Control Menu ]
+Select: 0
+OK bye
+
+
+2. server - Raspberry Pi side
+
+$ sudo ./exec/server --port 9090 --plugin-dir ./exec/lib
+[server] loaded device plugin: LED
+[server] loaded device plugin: BUZZER
+[server] loaded device plugin: LIGHT
+[server] loaded device plugin: SEVENSEG
+[server] daemon device server listening on port 9090
+[server] client connected: 192.168.0.10
+[server] command from 192.168.0.10: LED ON
+[server] command from 192.168.0.10: LED BRIGHT MID
+[server] command from 192.168.0.10: BUZZER ON
+[server] command from 192.168.0.10: SENSOR ON
+[server] command from 192.168.0.10: LIGHT READ
+[server] command from 192.168.0.10: SEG START 5
+[server] command from 192.168.0.10: SEG STOP
+[server] command from 192.168.0.10: QUIT
+[server] client disconnected: 192.168.0.10
+
+
+3. daemon/systemctl - Raspberry Pi side
+
+$ sudo cp misc/device-server.service /etc/systemd/system/device-server.service
+$ sudo systemctl daemon-reload
+$ sudo systemctl start device-server
+$ sudo systemctl status device-server
+● device-server.service - Raspberry Pi Remote Device Server
+     Loaded: loaded (/etc/systemd/system/device-server.service; disabled)
+     Active: active (running)
+
+$ sudo systemctl enable device-server
+Created symlink /etc/systemd/system/multi-user.target.wants/device-server.service

@@ -1,0 +1,11 @@
+# build artifacts
+build/
+*.o
+
+# executables and shared libraries
+exec/server
+exec/client
+exec/lib/*.so
+
+# misc
+*.pid

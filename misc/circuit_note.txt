@@ -1,0 +1,10 @@
+Circuit notes
+
+- Raspberry Pi runs exec/server as the daemon device server.
+- Ubuntu runs exec/client as the menu control client.
+- The submitted breadboard image shows a 74LS47 BCD-to-7-segment driver, one pull-up LED, one light sensor, and one buzzer.
+- The LED line is labeled BCM12 PWM0_0, so the code uses BCM12 for wiringPi softPwm brightness control.
+- The LED circuit is pull-up active-low: ON=GPIO LOW, OFF=GPIO HIGH.
+- The 7-segment display is common-anode and uses the 74LS47 driver.
+- The 7-segment code drives only the 74LS47 BCD input pins, not each segment pin directly.
+- Raspberry Pi GPIO cannot read analog voltage directly. The light sensor input must be a digital threshold signal, or an external ADC/comparator must be added.
