@@ -1,25 +1,26 @@
-BCM pin map
+BCM pin map (현재 코드 기준 / code/server/include/pins.h)
 
 LED:
-- BCM12, PWM0_0 label in uploaded circuit image
-- Pull-up LED circuit
-- LED_ACTIVE_LOW=1
-- Logical ON is GPIO LOW, logical OFF is GPIO HIGH
-- Brightness is controlled by wiringPi softPwm
+- BCM12 (PWM0_0)
+- 풀업 LED 회로, LED_ACTIVE_LOW=1
+- 논리 ON = GPIO LOW, 논리 OFF = GPIO HIGH
+- 밝기는 wiringPi softPWM으로 제어 (MAX=100 / MID=50 / MIN=15 / OFF=0)
 
-Buzzer:
-- BCM18
+부저(Buzzer):
+- BCM21
+- 멜로디 워커 스레드로 ON/OFF 제어
 
-Light sensor:
-- BCM24
-- LIGHT_DETECTED_VALUE=1 means light detected
+조도센서(CDS):
+- BCM11
+- 디지털 입력
+- LIGHT_DETECTED_VALUE=0  (value=0 -> 밝음/감지, value=1 -> 어두움)
 
-Common-anode 7-segment with 74LS47:
-- A(LSB): BCM5
-- B: BCM6
-- C: BCM13
-- D(MSB): BCM19
-- Raspberry Pi controls BCD input pins only
-- 74LS47 output drives common-anode segment lines as active-low outputs
+공통 애노드 7세그먼트 + 74LS47:
+- A(LSB): BCM14
+- B:      BCM15
+- C:      BCM18
+- D(MSB): BCM23
+- 라즈베리파이는 74LS47의 BCD 입력 4핀(A/B/C/D)만 제어
+- 74LS47이 공통 애노드 세그먼트 라인을 구동
 
-If the real jumper wiring differs from this map, update code/server/include/pins.h.
+실제 점퍼 배선이 다르면 code/server/include/pins.h만 수정 후 다시 빌드한다.

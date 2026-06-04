@@ -1,4 +1,6 @@
-1. client - Ubuntu side
+==========================================================
+1. client - Ubuntu side (클라이언트 실행 화면 캡처)
+==========================================================
 
 $ ./exec/client 192.168.0.22 9090
 OK Raspberry Pi device server connected
@@ -28,12 +30,20 @@ Select: 4
 OK BUZZER melody ON
 
 [ Device Control Menu ]
+Select: 5
+OK BUZZER OFF
+
+[ Device Control Menu ]
+Select: 10
+OK LIGHT value=0 detected=yes
+
+[ Device Control Menu ]
 Select: 6
 OK SENSOR monitor ON
 
 [ Device Control Menu ]
-Select: 10
-OK LIGHT value=1 detected=yes
+Select: 7
+OK SENSOR monitor OFF
 
 [ Device Control Menu ]
 Select: 8
@@ -45,39 +55,49 @@ Select: 9
 OK SEG countdown stop requested active=1
 
 [ Device Control Menu ]
+Select: 2
+OK LED OFF
+
+[ Device Control Menu ]
 Select: 0
 OK bye
 
 
-2. server - Raspberry Pi side
+==========================================================
+2. server - Raspberry Pi side (서버 로그)
+==========================================================
 
-$ sudo ./exec/server --port 9090 --plugin-dir ./exec/lib
+$ ./exec/server
 [server] loaded device plugin: LED
 [server] loaded device plugin: BUZZER
 [server] loaded device plugin: LIGHT
 [server] loaded device plugin: SEVENSEG
+[server] status page: http://localhost:8080
 [server] daemon device server listening on port 9090
 [server] client connected: 192.168.0.10
 [server] command from 192.168.0.10: LED ON
 [server] command from 192.168.0.10: LED BRIGHT MID
 [server] command from 192.168.0.10: BUZZER ON
-[server] command from 192.168.0.10: SENSOR ON
+[server] command from 192.168.0.10: BUZZER OFF
 [server] command from 192.168.0.10: LIGHT READ
+[server] command from 192.168.0.10: SENSOR ON
+[server] command from 192.168.0.10: SENSOR OFF
 [server] command from 192.168.0.10: SEG START 5
 [server] command from 192.168.0.10: SEG STOP
+[server] command from 192.168.0.10: LED OFF
 [server] command from 192.168.0.10: QUIT
 [server] client disconnected: 192.168.0.10
 
 
-3. daemon/systemctl - Raspberry Pi side
+==========================================================
+3. daemon - Raspberry Pi side (데몬 동작 확인)
+==========================================================
 
-$ sudo cp misc/device-server.service /etc/systemd/system/device-server.service
-$ sudo systemctl daemon-reload
-$ sudo systemctl start device-server
-$ sudo systemctl status device-server
-● device-server.service - Raspberry Pi Remote Device Server
-     Loaded: loaded (/etc/systemd/system/device-server.service; disabled)
-     Active: active (running)
+$ ./exec/server -d
+$ ps -ef | grep '[e]xec/server'
+eohjin   19795     1  0 11:33 ?  00:00:00 ./exec/server -d
+$ ss -tlnp | grep 9090
+LISTEN 0  8  0.0.0.0:9090  0.0.0.0:*  users:(("server",pid=19795,fd=4))
 
-$ sudo systemctl enable device-server
-Created symlink /etc/systemd/system/multi-user.target.wants/device-server.service
+# 종료
+$ pkill -TERM -f 'exec/server'

@@ -1,10 +1,12 @@
-Circuit notes
+Circuit notes (현재 코드 기준)
 
-- Raspberry Pi runs exec/server as the daemon device server.
-- Ubuntu runs exec/client as the menu control client.
-- The submitted breadboard image shows a 74LS47 BCD-to-7-segment driver, one pull-up LED, one light sensor, and one buzzer.
-- The LED line is labeled BCM12 PWM0_0, so the code uses BCM12 for wiringPi softPwm brightness control.
-- The LED circuit is pull-up active-low: ON=GPIO LOW, OFF=GPIO HIGH.
-- The 7-segment display is common-anode and uses the 74LS47 driver.
-- The 7-segment code drives only the 74LS47 BCD input pins, not each segment pin directly.
-- Raspberry Pi GPIO cannot read analog voltage directly. The light sensor input must be a digital threshold signal, or an external ADC/comparator must be added.
+- 라즈베리파이는 exec/server(데몬 장치 서버)를 실행한다.
+- 우분투는 exec/client(메뉴 제어 클라이언트)를 실행한다.
+- 브레드보드 구성: 74LS47 BCD->7세그먼트 드라이버, 풀업 LED 1개, 조도센서(CDS) 1개, 부저 1개.
+- LED는 BCM12에 연결, wiringPi softPWM으로 밝기를 제어한다.
+- LED 회로는 풀업(active-low): ON=GPIO LOW, OFF=GPIO HIGH.
+- 7세그먼트는 공통 애노드 타입이며 74LS47 드라이버를 사용한다.
+- 7세그먼트 코드는 각 세그먼트 핀이 아니라 74LS47의 BCD 입력 핀(A/B/C/D)만 구동한다.
+- 라즈베리파이 GPIO는 아날로그 전압을 직접 읽을 수 없다. 조도센서 입력은 디지털 임계 신호로 받는다
+  (정밀한 밝기 단계가 필요하면 외부 ADC/비교기 또는 RC 충전시간 측정 방식이 필요).
+- 7세그먼트 A/B핀(BCM14/15)은 기본적으로 UART로 점유될 수 있어, 시리얼 콘솔을 끈 뒤 일반 GPIO로 사용한다.

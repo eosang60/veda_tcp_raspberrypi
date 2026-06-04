@@ -4,9 +4,9 @@ After=network.target
 
 [Service]
 Type=forking
-PIDFile=/var/run/remote-device-server.pid
-WorkingDirectory=/home/ubuntu/my_server
-ExecStart=/home/ubuntu/my_server/exec/server --daemon --port 9090 --plugin-dir /home/ubuntu/my_server/exec/lib
+PIDFile=/tmp/remote-device-server.pid
+WorkingDirectory=/home/eohjin/my_server
+ExecStart=/home/eohjin/my_server/exec/server --daemon --port 9090
 ExecStop=/bin/kill -TERM $MAINPID
 Restart=on-failure
 RestartSec=3
